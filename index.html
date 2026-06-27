@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Voyara — Discover the World</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ═══ TOAST ══════════════════════════════════════════════════ -->
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<!-- ═══ AUTH OVERLAY ══════════════════════════════════════════ -->
+<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-label="Authentication">
+  <div class="auth-backdrop" id="authBackdrop"></div>
+  <div class="auth-panel">
+    <button class="auth-close" id="authClose" aria-label="Close auth panel">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <!-- Panel logo -->
+    <div class="auth-panel-logo">Voy<span>ara</span></div>
+    <p class="auth-panel-sub">Your gateway to extraordinary journeys</p>
+
+    <!-- Tabs -->
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" id="loginTab" role="tab" aria-selected="true" aria-controls="loginForm">Login</button>
+      <button class="auth-tab" id="signupTab" role="tab" aria-selected="false" aria-controls="signupForm">Sign Up</button>
+    </div>
+
+    <!-- Error / Success -->
+    <div class="auth-error" id="authError" role="alert"></div>
+    <div class="auth-success" id="authSuccess" role="status"></div>
+
+    <!-- LOGIN FORM -->
+    <form class="auth-form" id="loginForm" role="tabpanel" novalidate>
+      <div class="auth-form-group">
+        <label for="loginEmail">Email Address</label>
+        <input class="auth-input" type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required/>
+      </div>
+      <div class="auth-form-group">
+        <label for="loginPassword">Password</label>
+        <div class="password-wrapper">
+          <input class="auth-input" type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required style="padding-right:48px"/>
+          <button type="button" class="password-toggle" aria-label="Toggle password visibility" data-target="loginPassword">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="auth-forgot"><a id="forgotLink">Forgot Password?</a></div>
+      <button type="submit" class="auth-submit">Sign In to Voyara</button>
+      <div class="auth-divider">or continue with</div>
+      <button type="button" class="auth-social-btn" id="googleLogin">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M5.26 9.77A7.2 7.2 0 0 1 12 4.8c1.72 0 3.28.61 4.49 1.62l3.38-3.38A11.96 11.96 0 0 0 12 0C7.32 0 3.25 2.7 1.28 6.67l3.98 3.1z"/><path fill="#34A853" d="M16.04 18.01A7.19 7.19 0 0 1 12 19.2c-2.99 0-5.57-1.84-6.74-4.48L1.28 17.7A11.97 11.97 0 0 0 12 24c3.24 0 6.17-1.22 8.4-3.21l-4.36-2.78z"/><path fill="#FBBC05" d="M19.2 12c0-.8-.07-1.57-.21-2.32H12v4.39h4.04a3.44 3.44 0 0 1-1.49 2.26l4.36 2.78C20.88 17.38 19.2 14.93 19.2 12z"/><path fill="#4285F4" d="M5.26 14.23A7.1 7.1 0 0 1 4.8 12c0-.78.13-1.53.46-2.23L1.28 6.67A11.93 11.93 0 0 0 0 12c0 1.94.46 3.77 1.28 5.37l3.98-3.14z"/></svg>
+        Continue with Google
+      </button>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form class="auth-form" id="signupForm" style="display:none" role="tabpanel" novalidate>
+      <div class="auth-input-row">
+        <div class="auth-form-group">
+          <label for="signupFirst">First Name</label>
+          <input class="auth-input" type="text" id="signupFirst" placeholder="Arjun" autocomplete="given-name" required/>
+        </div>
+        <div class="auth-form-group">
+          <label for="signupLast">Last Name</label>
+          <input class="auth-input" type="text" id="signupLast" placeholder="Sharma" autocomplete="family-name" required/>
+        </div>
+      </div>
+      <div class="auth-form-group">
+        <label for="signupEmail">Email Address</label>
+        <input class="auth-input" type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" required/>
+      </div>
+      <div class="auth-form-group">
+        <label for="signupPhone">Phone Number</label>
+        <input class="auth-input" type="tel" id="signupPhone" placeholder="+91 98765 43210" autocomplete="tel"/>
+      </div>
+      <div class="auth-form-group">
+        <label for="signupPassword">Password</label>
+        <div class="password-wrapper">
+          <input class="auth-input" type="password" id="signupPassword" placeholder="Min. 8 characters" autocomplete="new-password" required style="padding-right:48px"/>
+          <button type="button" class="password-toggle" aria-label="Toggle password visibility" data-target="signupPassword">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="auth-submit">Create My Account</button>
+      <div class="auth-divider">or continue with</div>
+      <button type="button" class="auth-social-btn" id="googleSignup">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M5.26 9.77A7.2 7.2 0 0 1 12 4.8c1.72 0 3.28.61 4.49 1.62l3.38-3.38A11.96 11.96 0 0 0 12 0C7.32 0 3.25 2.7 1.28 6.67l3.98 3.1z"/><path fill="#34A853" d="M16.04 18.01A7.19 7.19 0 0 1 12 19.2c-2.99 0-5.57-1.84-6.74-4.48L1.28 17.7A11.97 11.97 0 0 0 12 24c3.24 0 6.17-1.22 8.4-3.21l-4.36-2.78z"/><path fill="#FBBC05" d="M19.2 12c0-.8-.07-1.57-.21-2.32H12v4.39h4.04a3.44 3.44 0 0 1-1.49 2.26l4.36 2.78C20.88 17.38 19.2 14.93 19.2 12z"/><path fill="#4285F4" d="M5.26 14.23A7.1 7.1 0 0 1 4.8 12c0-.78.13-1.53.46-2.23L1.28 6.67A11.93 11.93 0 0 0 0 12c0 1.94.46 3.77 1.28 5.37l3.98-3.14z"/></svg>
+        Continue with Google
+      </button>
+      <p class="auth-switch">Already have an account? <a id="switchToLogin">Sign in</a></p>
+    </form>
+    <p class="auth-switch" id="loginSwitchText">Don't have an account? <a id="switchToSignup">Create one free</a></p>
+  </div>
+</div>
+
+<!-- ═══ DESTINATION MODAL ══════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal" id="modal">
+    <div class="modal-hero">
+      <img id="modalImg" src="" alt=""/>
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-hero-content">
+        <span class="modal-tag" id="modalTag"></span>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-loc" id="modalLoc"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-details" id="modalDetails"></div>
+      <div class="modal-highlights">
+        <div class="modal-highlights-title">Highlights</div>
+        <div class="modal-highlights-list" id="modalHighlights"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-price-block">
+          <div class="modal-price" id="modalPrice"></div>
+          <div class="modal-price-sub">per person · flights included</div>
+        </div>
+        <button class="btn-primary" id="modalBook">
+          Book This Trip
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAVIGATION ═════════════════════════════════════════════ -->
+<nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+  <div class="nav-logo" id="navLogo">Voy<span>ara</span></div>
+  <ul class="nav-links">
+    <li><a href="#destinations" onclick="scrollTo('destinations')">Destinations</a></li>
+    <li><a href="#india" onclick="scrollTo('india')">India</a></li>
+    <li><a href="#experience" onclick="scrollTo('experience')">Experience</a></li>
+    <li><a href="#reviews" onclick="scrollTo('reviews')">Reviews</a></li>
+    <li><a href="#contact" onclick="scrollTo('contact')">Contact</a></li>
+  </ul>
+  <div class="nav-auth">
+    <button class="btn-login" id="navLogin">Login</button>
+    <button class="btn-signup" id="navSignup">Sign Up Free</button>
+  </div>
+  <button class="nav-mobile-btn" id="mobileMenuBtn" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════ -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Award-Winning Travel Experiences</div>
+    <h1 class="hero-title">
+      <span class="line"><span class="line-inner">Wander</span></span>
+      <span class="line"><span class="line-inner">Without</span></span>
+      <span class="line"><span class="line-inner accent">Limits.</span></span>
+    </h1>
+    <p class="hero-sub">Handcrafted journeys from the Himalayas to the Mediterranean. We turn travel dreams into unforgettable memories.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
+        Explore Destinations
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">
+        How it works
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="hero-image-strip" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=900&q=80" alt="Beautiful travel destination"/>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hero-stat-value"><span class="count-up" data-target="200">0</span>+</div><div class="hero-stat-label">Destinations</div></div>
+    <div><div class="hero-stat-value"><span class="count-up" data-target="85">0</span>K+</div><div class="hero-stat-label">Happy Travelers</div></div>
+    <div><div class="hero-stat-value"><span class="count-up" data-target="15">0</span>Y</div><div class="hero-stat-label">Experience</div></div>
+  </div>
+  <div class="scroll-indicator" aria-hidden="true">
+    <span class="scroll-text">Scroll</span><div class="scroll-line"></div>
+  </div>
+  <div class="search-bar" role="search">
+    <div class="search-field"><label for="sh-where">Where to?</label><input type="text" id="sh-where" placeholder="Destination, country..."/></div>
+    <div class="search-divider"></div>
+    <div class="search-field"><label for="sh-when">When?</label><input type="text" id="sh-when" placeholder="Add dates"/></div>
+    <div class="search-divider"></div>
+    <div class="search-field"><label for="sh-who">Travelers</label><input type="text" id="sh-who" placeholder="1 person"/></div>
+    <button class="search-btn" id="heroSearchBtn">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Search
+    </button>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ════════════════════════════════════════════════ -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item highlight">Taj Mahal</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Santorini</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item highlight">Kerala</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Kyoto</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item highlight">Ladakh</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Maldives</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item highlight">Rajasthan</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Swiss Alps</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item highlight">Goa</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Patagonia</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item highlight">Varanasi</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Dubai</span><span class="marquee-item"><span class="dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item highlight">Taj Mahal</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Santorini</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item highlight">Kerala</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Kyoto</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item highlight">Ladakh</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Maldives</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item highlight">Rajasthan</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Swiss Alps</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item highlight">Goa</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Patagonia</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item highlight">Varanasi</span><span class="marquee-item"><span class="dot"></span></span>
+    <span class="marquee-item">Dubai</span><span class="marquee-item"><span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- ═══ DESTINATIONS ═══════════════════════════════════════════ -->
+<section class="section destinations" id="destinations">
+  <div class="section-inner">
+    <div class="destinations-header">
+      <div class="destinations-header-left reveal">
+        <div class="section-label">Explore the World</div>
+        <h2 class="section-title">Top Destinations</h2>
+        <p>From Himalayan peaks to Mediterranean shores, discover 200+ curated destinations.</p>
+      </div>
+      <button class="view-all reveal reveal-delay-2" onclick="setFilter('all')">
+        All Destinations
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs reveal" role="tablist" aria-label="Filter destinations">
+      <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">🌍 All</button>
+      <button class="filter-tab" data-filter="india" role="tab">🇮🇳 India</button>
+      <button class="filter-tab" data-filter="europe" role="tab">🏛️ Europe</button>
+      <button class="filter-tab" data-filter="asia" role="tab">🌏 Asia</button>
+      <button class="filter-tab" data-filter="americas" role="tab">🌎 Americas</button>
+      <button class="filter-tab" data-filter="island" role="tab">🏝️ Islands</button>
+      <button class="filter-tab" data-filter="adventure" role="tab">⛰️ Adventure</button>
+      <button class="filter-tab" data-filter="heritage" role="tab">🏯 Heritage</button>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="destinations-grid" id="destinationsGrid" role="list" aria-label="Destination cards" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ══════════════════════════════════════════════ -->
+<section class="section experience" id="experience">
+  <div class="section-inner">
+    <div class="experience-grid">
+      <div class="experience-visual reveal">
+        <div class="experience-visual-main">
+          <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=700&q=80" alt="Traveler exploring scenic mountain path" loading="lazy"/>
+        </div>
+        <div class="experience-badge"><div class="experience-badge-number">4.9</div><div class="experience-badge-label">⭐ Avg. Rating</div></div>
+      </div>
+      <div class="experience-content">
+        <div class="section-label reveal">Our Approach</div>
+        <h2 class="section-title reveal reveal-delay-1">Travel the way<br/>it should be.</h2>
+        <p class="reveal reveal-delay-2">We believe every journey should feel effortless and extraordinary. Our expert team crafts each itinerary with precision and passion — from Varanasi's ghats to Venice's canals.</p>
+        <ul class="features-list" aria-label="Features">
+          <li class="feature-item reveal reveal-delay-2">
+            <div class="feature-icon">🗺️</div>
+            <div class="feature-text"><strong>Expert-Curated Routes</strong><span>Local experts design every detail for authentic, immersive experiences.</span></div>
+          </li>
+          <li class="feature-item reveal reveal-delay-3">
+            <div class="feature-icon">🛡️</div>
+            <div class="feature-text"><strong>24/7 Travel Support</strong><span>Our team is always available, wherever in the world you may be.</span></div>
+          </li>
+          <li class="feature-item reveal reveal-delay-4">
+            <div class="feature-icon">💎</div>
+            <div class="feature-text"><strong>Luxury & Budget Options</strong><span>Exceptional experiences at every price point — no compromises.</span></div>
+          </li>
+          <li class="feature-item reveal reveal-delay-5">
+            <div class="feature-icon">🇮🇳</div>
+            <div class="feature-text"><strong>India Specialist</strong><span>Unmatched expertise in Indian tourism — culture, heritage, nature, and spirituality.</span></div>
+          </li>
+        </ul>
+        <button class="btn-primary reveal reveal-delay-5" onclick="openAuth('signup')">
+          Start Planning Free
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ════════════════════════════════════════════════ -->
+<section class="section reviews" id="reviews">
+  <div class="section-inner">
+    <div class="reviews-header">
+      <div class="reveal">
+        <div class="section-label">Traveler Stories</div>
+        <h2 class="section-title">Stories that<br/>inspire journeys.</h2>
+      </div>
+      <button class="view-all reveal reveal-delay-2" onclick="showToast('Showing all reviews...','success')">
+        All Reviews
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="reviews-grid">
+      <article class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Our Rajasthan trip was a dream — royal palaces, camel safaris in Thar Desert, and the most spectacular Holi festival I've ever witnessed. Voyara handled every detail flawlessly."</p>
+        <div class="review-author">
+          <img class="review-avatar" src="https://i.pravatar.cc/100?img=47" alt="Sarah M."/>
+          <div><div class="review-name">Sarah Mitchell</div><div class="review-trip">Rajasthan, India · March 2025</div></div>
+        </div>
+      </article>
+      <article class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Kerala's backwaters were magical — the houseboat stay, the spice plantations, and the Kathakali performance at sunset. Truly the best vacation of our lives."</p>
+        <div class="review-author">
+          <img class="review-avatar" src="https://i.pravatar.cc/100?img=12" alt="James K."/>
+          <div><div class="review-name">James Kowalski</div><div class="review-trip">Kerala, India · January 2025</div></div>
+        </div>
+      </article>
+      <article class="review-card reveal reveal-delay-4">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Ladakh was unlike anything I've imagined — the Pangong Lake at sunrise, monasteries perched on cliffs, and the warmth of local culture. Voyara's support made it seamless."</p>
+        <div class="review-author">
+          <img class="review-avatar" src="https://i.pravatar.cc/100?img=32" alt="Priya N."/>
+          <div><div class="review-name">Priya Nair</div><div class="review-trip">Ladakh, India · July 2025</div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═════════════════════════════════════════════════════ -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <div class="section-label reveal">Ready to Go?</div>
+    <h2 class="section-title reveal reveal-delay-1">Your next adventure<br/>starts here.</h2>
+    <p class="reveal reveal-delay-2">Join 85,000+ travelers who've trusted Voyara to craft their perfect journey — from Goa beaches to Swiss Alps.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <button class="btn-primary" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
+        Browse All Trips
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-outline" onclick="openAuth('signup')">Talk to an Expert</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Voy<span>ara</span></div>
+      <p class="footer-tagline">Crafting extraordinary travel experiences since 2010. From India to the world.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link" aria-label="Instagram" onclick="showToast('Opening Instagram...','success');return false">📸</a>
+        <a href="#" class="social-link" aria-label="Twitter" onclick="showToast('Opening Twitter...','success');return false">𝕏</a>
+        <a href="#" class="social-link" aria-label="Facebook" onclick="showToast('Opening Facebook...','success');return false">f</a>
+        <a href="#" class="social-link" aria-label="YouTube" onclick="showToast('Opening YouTube...','success');return false">▶</a>
+      </div>
+      <form class="newsletter-form" onsubmit="submitNewsletter(event)">
+        <label class="sr-only" for="footerEmail">Email for newsletter</label>
+        <input class="newsletter-input" type="email" id="footerEmail" placeholder="your@email.com" required/>
+        <button class="newsletter-btn" type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div>
+      <div class="footer-col-title">India Destinations</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="setFilter('india');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Rajasthan</a></li>
+        <li><a href="#" onclick="setFilter('india');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Kerala</a></li>
+        <li><a href="#" onclick="setFilter('india');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Ladakh</a></li>
+        <li><a href="#" onclick="setFilter('india');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Goa</a></li>
+        <li><a href="#" onclick="setFilter('india');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Varanasi</a></li>
+        <li><a href="#" onclick="setFilter('india');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Andaman Islands</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">World Destinations</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="setFilter('europe');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Europe</a></li>
+        <li><a href="#" onclick="setFilter('asia');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Asia Pacific</a></li>
+        <li><a href="#" onclick="setFilter('americas');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Americas</a></li>
+        <li><a href="#" onclick="setFilter('island');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Island Getaways</a></li>
+        <li><a href="#" onclick="setFilter('adventure');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Adventures</a></li>
+        <li><a href="#" onclick="setFilter('heritage');document.getElementById('destinations').scrollIntoView({behavior:'smooth'});return false">Heritage Tours</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showToast('About page coming soon','success');return false">About Voyara</a></li>
+        <li><a href="#" onclick="showToast('Careers page coming soon','success');return false">Careers</a></li>
+        <li><a href="#" onclick="showToast('Press page coming soon','success');return false">Press</a></li>
+        <li><a href="#" onclick="openAuth('login');return false">Sign In</a></li>
+        <li><a href="#" onclick="openAuth('signup');return false">Create Account</a></li>
+        <li><a href="#" onclick="showToast('Privacy policy coming soon','success');return false">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <span>Voyara</span>. All rights reserved. Made with ❤️ for explorers.</p>
+    <p class="footer-copy">WCAG 2.2 AA Compliant</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
